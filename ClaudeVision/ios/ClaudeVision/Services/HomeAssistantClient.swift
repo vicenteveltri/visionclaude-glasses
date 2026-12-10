@@ -48,7 +48,7 @@ struct HomeAssistantClient {
             .components(separatedBy: CharacterSet.letters.union(CharacterSet(charactersIn: "'")).inverted)
             .filter { !$0.isEmpty }
         let strong: Set<String> = ["this", "these", "those", "look", "looking", "see", "seeing", "remember",
-            "esto", "este", "esta", "estos", "estas", "mirá", "mira", "ver", "veo", "acordate", "acá", "aca"]
+            "esto", "este", "esta", "estos", "estas", "mirá", "mira", "ver", "veo", "ves", "viendo", "mirando", "mirame", "fijate", "acordate", "acá", "aca"]
         if !Set(words).isDisjoint(with: strong) { return true }
         let that: Set<String> = ["that", "ese", "esa", "esos", "esas"]
         let things: Set<String> = ["lamp", "light", "lights", "thing", "one", "device", "speaker", "tv", "switch", "plug", "room",
