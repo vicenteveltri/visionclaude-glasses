@@ -8,12 +8,7 @@ enum FrameSourceType: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     // rawValue is saved in UserDefaults, so the on-screen name lives here.
-    var label: String {
-        switch self {
-        case .iPhone: return "Cámara del iPhone"
-        case .rayBan: return "Meta Ray-Ban"
-        }
-    }
+    var label: String { L(rawValue) }
 
     var icon: String {
         switch self {
@@ -42,10 +37,10 @@ enum FrameSourceStatus {
 
     var label: String {
         switch self {
-        case .disconnected: return "Desconectado"
-        case .connecting: return "Conectando..."
-        case .connected: return "Conectado"
-        case .error(let msg): return "Error: \(msg)"
+        case .disconnected: return L("Disconnected")
+        case .connecting: return L("Connecting...")
+        case .connected: return L("Connected")
+        case .error(let msg): return L("Error: %@", msg)
         }
     }
 

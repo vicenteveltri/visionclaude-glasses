@@ -262,6 +262,7 @@ class ClaudeBridge: NSObject, ObservableObject, URLSessionWebSocketDelegate {
             "id": "ios-\(Date().timeIntervalSince1970)",
             "text": text,
             "source": source,
+            "lang": AppLanguage.current.code,  // the language Claude should reply in
         ]
 
         if let imageData = image {
@@ -311,6 +312,7 @@ class ClaudeBridge: NSObject, ObservableObject, URLSessionWebSocketDelegate {
             ("id", "ios-\(Date().timeIntervalSince1970)"),
             ("text", text),
             ("source", source),
+            ("lang", AppLanguage.current.code),
         ]
         for (key, value) in fields {
             body.append("--\(boundary)\r\n".data(using: .utf8)!)
@@ -327,7 +329,7 @@ class ClaudeBridge: NSObject, ObservableObject, URLSessionWebSocketDelegate {
 
         let (_, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse, http.statusCode == 204 else {
-            throw ClaudeBridgeError.serverError(statusCode: (response as? HTTPURLResponse)?.statusCode ?? 0, message: "Falló el envío")
+            throw ClaudeBridgeError.serverError(statusCode: (response as? HTTPURLResponse)?.statusCode ?? 0, message: L("Upload failed"))
         }
         print("[Bridge] Uploaded \(source) image (\(image.count / 1024)KB)")
     }
@@ -346,7 +348,7 @@ class ClaudeBridge: NSObject, ObservableObject, URLSessionWebSocketDelegate {
 
         let (data, response) = try await URLSession.shared.data(for: urlRequest)
         guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
-            let body = String(data: data, encoding: .utf8) ?? "Error desconocido"
+            let body = String(data: data, encoding: .utf8) ?? L("Unknown error")
             throw ClaudeBridgeError.serverError(statusCode: (response as? HTTPURLResponse)?.statusCode ?? 0, message: body)
         }
 
@@ -424,9 +426,9 @@ enum ClaudeBridgeError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidResponse:
-            return "Respuesta inválida del servidor"
+            return L("Invalid response from server")
         case .serverError(let code, let message):
-            return "Error del servidor (\(code)): \(message)"
+            return L("Server error (%d): %@", code, message)
         }
     }
 }

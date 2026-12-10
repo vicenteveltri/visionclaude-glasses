@@ -27,6 +27,10 @@ struct ClaudeConfig: Codable {
     /// a quick follow-up to a reply.
     var listenMode: String = "always"
     var wakeWord: String = "Claude"
+    /// AppLanguage code: the app's text, speech recognition, voice and Claude's replies.
+    var language: String = AppLanguage.english.rawValue
+
+    var appLanguage: AppLanguage { AppLanguage(rawValue: language) ?? .english }
 
     /// Host with whitespace, any scheme, path, or ":port" stripped, so a pasted
     /// "http://192.168.1.20:18790/" can't crash URL building.
@@ -62,8 +66,8 @@ struct ClaudeConfig: Codable {
 
     var hostProblem: String {
         cleanHost.isEmpty
-            ? "Enter your Mac's IP address in Settings → Host (it's shown on the dashboard at http://localhost:18790 on your Mac)."
-            : "\"\(cleanHost)\" is this iPhone, not your Mac. Enter your Mac's IP address in Settings → Host (shown on the dashboard)."
+            ? L("Enter your Mac's IP address in Settings → Host (it's shown on the dashboard at http://localhost:18790 on your Mac).")
+            : L("\"%@\" is this iPhone, not your Mac. Enter your Mac's IP address in Settings → Host (shown on the dashboard).", cleanHost)
     }
 
     /// Normalized Home Assistant base URL (adds http:// and :8123 when missing).
@@ -116,6 +120,8 @@ struct ClaudeConfig: Codable {
               let config = try? JSONDecoder().decode(ClaudeConfig.self, from: data) else {
             return ClaudeConfig()
         }
+        // Set before any view or manager builds its first text.
+        AppLanguage.current = config.appLanguage
         return config
     }
 }
@@ -143,5 +149,6 @@ extension ClaudeConfig {
         homeAssistantVoice = try c.decodeIfPresent(String.self, forKey: .homeAssistantVoice) ?? homeAssistantVoice
         listenMode = try c.decodeIfPresent(String.self, forKey: .listenMode) ?? listenMode
         wakeWord = try c.decodeIfPresent(String.self, forKey: .wakeWord) ?? wakeWord
+        language = try c.decodeIfPresent(String.self, forKey: .language) ?? language
     }
 }

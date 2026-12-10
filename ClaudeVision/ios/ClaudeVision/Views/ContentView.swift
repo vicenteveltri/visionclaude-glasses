@@ -158,14 +158,14 @@ struct ContentView: View {
                                 startPoint: .top, endPoint: .bottom
                             ))
                         if viewModel.frameSourceStatus.isConnected && !viewModel.glassesCameraOn {
-                            Text("Cámara apagada · apretá dos veces para mirar")
+                            Text(L("Camera off · double-press to look"))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         } else if viewModel.frameSourceStatus.isConnected {
                             ProgressView()
                                 .tint(.anthropicOrange)
                                 .scaleEffect(1.1)
-                            Text("Recibiendo imagen...")
+                            Text(L("Receiving stream..."))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         } else {
@@ -227,7 +227,7 @@ struct ContentView: View {
                 stateIcon
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(stateColor)
-                Text(viewModel.state.rawValue)
+                Text(viewModel.state.label)
                     .font(.system(size: 12, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white)
                     .lineLimit(1)
@@ -369,7 +369,7 @@ struct ContentView: View {
     private var textInputBar: some View {
         HStack(spacing: 10) {
             HStack(spacing: 8) {
-                TextField("Mensaje...", text: $textInput, axis: .vertical)
+                TextField(L("Message..."), text: $textInput, axis: .vertical)
                     .lineLimit(1...4)
                     .textFieldStyle(.plain)
                     .foregroundStyle(.white)

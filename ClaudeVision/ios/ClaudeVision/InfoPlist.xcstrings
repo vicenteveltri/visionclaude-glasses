@@ -1,0 +1,210 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "NSBluetoothAlwaysUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude usa Bluetooth para conectarse a los anteojos Meta Ray-Ban."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VisionClaude usa Bluetooth para se conectar aos óculos Meta Ray-Ban."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude usa il Bluetooth per collegarsi agli occhiali Meta Ray-Ban."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude utilise le Bluetooth pour se connecter aux lunettes Meta Ray-Ban."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude nutzt Bluetooth, um sich mit der Meta Ray-Ban Brille zu verbinden."
+          }
+        }
+      }
+    },
+    "NSBluetoothPeripheralUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude usa Bluetooth para recibir el audio de los anteojos Meta Ray-Ban."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VisionClaude usa Bluetooth para receber o áudio dos óculos Meta Ray-Ban."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude usa il Bluetooth per ricevere l'audio dagli occhiali Meta Ray-Ban."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude utilise le Bluetooth pour recevoir l'audio des lunettes Meta Ray-Ban."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude nutzt Bluetooth, um Audio von der Meta Ray-Ban Brille zu empfangen."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude necesita la cámara para sacar fotos que Claude pueda analizar."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VisionClaude precisa da câmera para tirar fotos que o Claude possa analisar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude ha bisogno della fotocamera per scattare foto che Claude possa analizzare."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude a besoin de la caméra pour prendre des images que Claude peut analyser."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude braucht die Kamera, um Bilder für Claude aufzunehmen."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude se conecta al servidor de Claude en tu red local."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VisionClaude se conecta ao servidor do Claude na sua rede local."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude si collega al server di Claude sulla tua rete locale."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude se connecte au serveur Claude sur votre réseau local."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude verbindet sich mit dem Claude-Server in deinem lokalen Netzwerk."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude necesita el micrófono para que puedas hablar con Claude."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VisionClaude precisa do microfone para você conversar com o Claude."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude ha bisogno del microfono per parlare con Claude."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude a besoin du micro pour que vous puissiez parler avec Claude."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude braucht das Mikrofon, damit du mit Claude sprechen kannst."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude usa el reconocimiento de voz para pasar a texto lo que le decís a Claude."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VisionClaude usa o reconhecimento de voz para transcrever o que você diz ao Claude."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude usa il riconoscimento vocale per trascrivere ciò che dici a Claude."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude utilise la reconnaissance vocale pour transcrire ce que vous dites à Claude."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VisionClaude nutzt die Spracherkennung, um aufzuschreiben, was du Claude sagst."
+          }
+        }
+      }
+    }
+  }
+}

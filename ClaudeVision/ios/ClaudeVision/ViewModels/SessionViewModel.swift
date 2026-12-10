@@ -4,12 +4,14 @@ import AVFoundation
 import UIKit
 
 enum SessionState: String {
-    case disconnected = "Desconectado"
-    case idle = "Listo"
-    case standby = "Esperando la palabra clave"
-    case listening = "Escuchando"
-    case thinking = "Pensando"
-    case speaking = "Hablando"
+    case disconnected = "Disconnected"
+    case idle = "Ready"
+    case standby = "Waiting for wake word"
+    case listening = "Listening"
+    case thinking = "Thinking"
+    case speaking = "Speaking"
+
+    var label: String { L(rawValue) }
 }
 
 @MainActor
@@ -31,6 +33,7 @@ class SessionViewModel: ObservableObject {
             )
             speechManager.setVoice(config.elevenLabsVoiceId)
             speechManager.configureHomeAssistantVoice(baseURL: config.homeAssistantBaseURL, engineId: config.homeAssistantVoice)
+            applyLanguage()
             applyFilmingMode()
             config.save()
         }
@@ -78,6 +81,7 @@ class SessionViewModel: ObservableObject {
             voiceId: config.elevenLabsVoiceId
         )
         speechManager.configureHomeAssistantVoice(baseURL: config.homeAssistantBaseURL, engineId: config.homeAssistantVoice)
+        applyLanguage()
 
         // Forward Ray-Ban frames for SwiftUI reactivity
         rayBanManager.$latestImage
@@ -174,7 +178,7 @@ class SessionViewModel: ObservableObject {
     private func handleDetectedCode(_ code: DetectedCode) {
         if modeManager.activeMode.id == "qr_scanner" {
             // In QR Scanner mode: automatically send to Claude
-            let message = "Escaneé un código \(code.type): \(code.value). ¿Qué es esto?"
+            let message = L("I scanned a %@ code: %@. What is this?", code.type, code.value)
             Task { await self.sendText(message) }
         } else {
             // In other modes: show a toast notification
@@ -193,7 +197,7 @@ class SessionViewModel: ObservableObject {
     func sendCodeToChat(_ code: DetectedCode) {
         codeToastMessage = nil
         codeToastDetectedCode = nil
-        let message = "Escaneé un código \(code.type): \(code.value). ¿Qué es esto?"
+        let message = L("I scanned a %@ code: %@. What is this?", code.type, code.value)
         Task { await self.sendText(message) }
     }
 
@@ -204,6 +208,12 @@ class SessionViewModel: ObservableObject {
             self?.codeToastMessage = nil
             self?.codeToastDetectedCode = nil
         }
+    }
+
+    /// Text, listening and the iPhone voice follow the language picked in Settings.
+    private func applyLanguage() {
+        AppLanguage.current = config.appLanguage
+        speechManager.setLanguage(config.appLanguage.speechLocale)
     }
 
     // MARK: - Connection
@@ -447,7 +457,7 @@ class SessionViewModel: ObservableObject {
             errorMessage = nil
         } catch {
             micFailures += 1
-            errorMessage = "Micrófono: \(error.localizedDescription)"
+            errorMessage = L("Mic: %@", error.localizedDescription)
             if micFailures == 1 || micFailures % 10 == 0 {
                 print("[Session] Mic start failed (\(micFailures)x): \(error.localizedDescription); retrying")
             }

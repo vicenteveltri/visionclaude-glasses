@@ -398,11 +398,16 @@ mcp.setRequestHandler(CallToolRequestSchema, async req => {
 await mcp.connect(new StdioServerTransport())
 
 // ── Deliver messages from iOS to Claude ─────────────────────────────────────
+function validLang(lang: unknown): lang is string {
+  return typeof lang === 'string' && /^[a-z]{2}(-[A-Z]{2})?$/.test(lang)
+}
+
 function deliver(
   id: string,
   text: string,
   source: 'iphone' | 'rayban',
-  image?: { path: string; name: string }
+  image?: { path: string; name: string },
+  lang?: unknown
 ): void {
   if (image) { lastImagePath = image.path; lastImageAt = Date.now() }
   if (text) pendingHeard = { id, ts: Date.now(), text, image: !!image }
@@ -417,6 +422,8 @@ function deliver(
         source,
         ts: new Date().toISOString(),
         ...(image ? { file_path: image.path } : {}),
+        // The app's language ("es", "pt-BR"…), so Claude replies in it.
+        ...(validLang(lang) ? { lang } : {}),
       },
     },
   })
@@ -521,7 +528,7 @@ Bun.serve({
           log(`📷 saved ${source} image: ${path} (${(f.size / 1024).toFixed(0)}KB)`)
         }
 
-        deliver(id, text, source, image)
+        deliver(id, text, source, image, form.get('lang'))
         return new Response(null, { status: 204 })
       })()
     }
@@ -661,6 +668,7 @@ Bun.serve({
           text?: string
           source?: string
           image?: string  // base64
+          lang?: string
         }
         const id = msg.id ?? nextId()
         const source = (msg.source ?? 'iphone') as 'iphone' | 'rayban'
@@ -677,7 +685,7 @@ Bun.serve({
         }
 
         if (msg.text?.trim() || image) {
-          deliver(id, msg.text?.trim() ?? '', source, image)
+          deliver(id, msg.text?.trim() ?? '', source, image, msg.lang)
         }
       } catch (e) {
         log(`WS parse error: ${e}`)
