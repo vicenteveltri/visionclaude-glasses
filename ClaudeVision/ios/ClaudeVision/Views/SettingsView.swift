@@ -33,6 +33,7 @@ struct SettingsView: View {
 
                 // -- Voice & Speech --
                 voiceSection
+                elevenLabsSection
 
                 // -- Meta Ray-Ban Glasses --
                 rayBanSection
@@ -617,6 +618,7 @@ struct SettingsView: View {
             }
 
             if !config.elevenLabsAPIKey.isEmpty {
+                let isCustom = !ElevenLabsVoice.allVoices.contains { $0.id == config.elevenLabsVoiceId }
                 let selectedVoice = ElevenLabsVoice.voice(for: config.elevenLabsVoiceId)
 
                 // Voice picker (Navigation-style for better UX)
@@ -633,14 +635,29 @@ struct SettingsView: View {
                         }
                         .tag(voice.id)
                     }
+                    if isCustom {
+                        Text("Custom").tag(config.elevenLabsVoiceId)
+                    }
                 } label: {
                     HStack(spacing: 14) {
                         settingIcon("person.wave.2.fill", color: .cyan)
                         Text("Voice")
                         Spacer()
-                        Text(selectedVoice.name)
+                        Text(isCustom ? "Custom" : selectedVoice.name)
                             .foregroundStyle(.secondary)
                     }
+                }
+
+                // Any voice from the ElevenLabs library, e.g. one with an Argentine accent
+                HStack(spacing: 14) {
+                    settingIcon("number", color: .cyan)
+                    Text("Voice ID")
+                    Spacer()
+                    TextField("paste a voice ID", text: $config.elevenLabsVoiceId)
+                        .multilineTextAlignment(.trailing)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .foregroundStyle(.secondary)
                 }
                 .onChange(of: config.elevenLabsVoiceId) { _, newValue in
                     let voice = ElevenLabsVoice.voice(for: newValue)
