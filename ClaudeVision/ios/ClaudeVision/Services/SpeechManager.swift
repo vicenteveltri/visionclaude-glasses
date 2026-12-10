@@ -298,7 +298,12 @@ class SpeechManager: NSObject, ObservableObject {
         let inputNode = audioEngine.inputNode
         // The node's actual format follows the route (iPhone mic 48 kHz, glasses HFP 16 kHz).
         let recordingFormat = inputNode.outputFormat(forBus: 0)
-        guard recordingFormat.channelCount > 0, recordingFormat.sampleRate > 0 else {
+        // Right after a route change (glasses taken off) the hardware can still be switching,
+        // and installTap raises an Objective-C exception Swift can't catch if the formats
+        // disagree. Treat that as "not ready" so the caller retries instead of crashing.
+        let hardwareFormat = inputNode.inputFormat(forBus: 0)
+        guard recordingFormat.channelCount > 0, recordingFormat.sampleRate > 0,
+              hardwareFormat.sampleRate == recordingFormat.sampleRate else {
             throw NSError(domain: "SpeechManager", code: -1,
                          userInfo: [NSLocalizedDescriptionKey: L("Audio input not ready — try again")])
         }
@@ -313,10 +318,10 @@ class SpeechManager: NSObject, ObservableObject {
     }
 
     private func stopMic() {
-        if micRunning || audioEngine.isRunning {
-            audioEngine.stop()
-            audioEngine.inputNode.removeTap(onBus: 0)
-        }
+        if audioEngine.isRunning { audioEngine.stop() }
+        // Always remove the tap: after a route change the engine has already stopped itself
+        // but the tap is still installed, and installing a second one crashes the app.
+        audioEngine.inputNode.removeTap(onBus: 0)
         micRunning = false
     }
 
@@ -331,7 +336,20 @@ class SpeechManager: NSObject, ObservableObject {
                 guard let self else { return }
                 print("[Speech] Audio route changed; restarting mic")
                 self.micRunning = false
-                do { try self.startMic() } catch { print("[Speech] Mic restart after route change failed: \(error.localizedDescription)") }
+                await self.restartMicAfterRouteChange()
+            }
+        }
+    }
+
+    /// The new route (glasses → iPhone mic) can take a moment to settle, so try a few times.
+    private func restartMicAfterRouteChange() async {
+        for attempt in 1...6 {
+            do {
+                try startMic()
+                return
+            } catch {
+                print("[Speech] Mic restart \(attempt) after route change failed: \(error.localizedDescription)")
+                try? await Task.sleep(for: .milliseconds(500))
             }
         }
     }
