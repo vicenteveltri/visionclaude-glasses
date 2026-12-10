@@ -111,6 +111,7 @@ struct ContentView: View {
                 rayBanManager: viewModel.rayBanManager,
                 modeManager: viewModel.modeManager,
                 onConnect: { Task { await viewModel.connect() } },
+                onDisconnect: { viewModel.disconnect() },
                 onConnectGlasses: { Task { await viewModel.connectGlasses() } }
             )
         }

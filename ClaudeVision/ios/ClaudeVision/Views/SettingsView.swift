@@ -8,6 +8,7 @@ struct SettingsView: View {
     let rayBanManager: RayBanManager
     @ObservedObject var modeManager: ModeManager
     let onConnect: () -> Void
+    let onDisconnect: () -> Void
     let onConnectGlasses: () -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var testResult: String?
@@ -58,12 +59,13 @@ struct SettingsView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                        onConnect()
+                        if isConnected { onDisconnect() } else { onConnect() }
                         dismiss()
                     } label: {
-                        Text("Conectar")
+                        Text(isConnected ? "Desconectar" : "Conectar")
                             .fontWeight(.semibold)
                     }
+                    .tint(isConnected ? .red : accentColor)
                 }
             }
         }
