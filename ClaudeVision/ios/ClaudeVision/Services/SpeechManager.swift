@@ -15,16 +15,16 @@ struct ElevenLabsVoice: Identifiable, Codable, Hashable {
     }
 
     static let allVoices: [ElevenLabsVoice] = [
-        ElevenLabsVoice(id: "21m00Tcm4TlvDq8ikWAM", name: "Rachel", description: "Calm & warm", gender: "female"),
-        ElevenLabsVoice(id: "29vD33N1CtxCmqQRPOHJ", name: "Drew", description: "Well-rounded", gender: "male"),
-        ElevenLabsVoice(id: "2EiwWnXFnvU5JabPnv8n", name: "Clyde", description: "Deep & strong", gender: "male"),
-        ElevenLabsVoice(id: "5Q0t7uMcjvnagumLfvZi", name: "Paul", description: "Ground news", gender: "male"),
-        ElevenLabsVoice(id: "AZnzlk1XvdvUeBnXmlld", name: "Domi", description: "Assertive", gender: "female"),
-        ElevenLabsVoice(id: "CYw3kZ02Hs0563khs1Fj", name: "Dave", description: "British conversational", gender: "male"),
-        ElevenLabsVoice(id: "D38z5RcWu1voky8WS1ja", name: "Fin", description: "Irish", gender: "male"),
-        ElevenLabsVoice(id: "EXAVITQu4vr4xnSDxMaL", name: "Sarah", description: "Soft & young", gender: "female"),
-        ElevenLabsVoice(id: "ErXwobaYiN019PkySvjV", name: "Antoni", description: "Well-rounded", gender: "male"),
-        ElevenLabsVoice(id: "MF3mGyEYCl7XYWbV9V6O", name: "Elli", description: "Young & emotional", gender: "female"),
+        ElevenLabsVoice(id: "21m00Tcm4TlvDq8ikWAM", name: "Rachel", description: "Tranquila y cálida", gender: "female"),
+        ElevenLabsVoice(id: "29vD33N1CtxCmqQRPOHJ", name: "Drew", description: "Equilibrada", gender: "male"),
+        ElevenLabsVoice(id: "2EiwWnXFnvU5JabPnv8n", name: "Clyde", description: "Grave y fuerte", gender: "male"),
+        ElevenLabsVoice(id: "5Q0t7uMcjvnagumLfvZi", name: "Paul", description: "De noticiero", gender: "male"),
+        ElevenLabsVoice(id: "AZnzlk1XvdvUeBnXmlld", name: "Domi", description: "Firme", gender: "female"),
+        ElevenLabsVoice(id: "CYw3kZ02Hs0563khs1Fj", name: "Dave", description: "Británico, conversacional", gender: "male"),
+        ElevenLabsVoice(id: "D38z5RcWu1voky8WS1ja", name: "Fin", description: "Irlandés", gender: "male"),
+        ElevenLabsVoice(id: "EXAVITQu4vr4xnSDxMaL", name: "Sarah", description: "Suave y joven", gender: "female"),
+        ElevenLabsVoice(id: "ErXwobaYiN019PkySvjV", name: "Antoni", description: "Equilibrada", gender: "male"),
+        ElevenLabsVoice(id: "MF3mGyEYCl7XYWbV9V6O", name: "Elli", description: "Joven y expresiva", gender: "female"),
     ]
 
     static func voice(for id: String) -> ElevenLabsVoice {
@@ -73,7 +73,7 @@ class ElevenLabsTTSClient {
             let statusCode = (response as? HTTPURLResponse)?.statusCode ?? 0
             let errorBody = String(data: data, encoding: .utf8) ?? "unknown"
             throw NSError(domain: "ElevenLabs", code: statusCode,
-                         userInfo: [NSLocalizedDescriptionKey: "ElevenLabs API error \(statusCode): \(errorBody)"])
+                         userInfo: [NSLocalizedDescriptionKey: "Error de la API de ElevenLabs \(statusCode): \(errorBody)"])
         }
 
         return data
@@ -290,7 +290,7 @@ class SpeechManager: NSObject, ObservableObject {
         let recordingFormat = inputNode.outputFormat(forBus: 0)
         guard recordingFormat.channelCount > 0, recordingFormat.sampleRate > 0 else {
             throw NSError(domain: "SpeechManager", code: -1,
-                         userInfo: [NSLocalizedDescriptionKey: "Audio input not ready — try again"])
+                         userInfo: [NSLocalizedDescriptionKey: "El micrófono todavía no está listo; probá de nuevo"])
         }
         inputNode.installTap(onBus: 0, bufferSize: 4096, format: recordingFormat) { [weak self] buffer, _ in
             self?.recognitionRequest?.append(buffer)

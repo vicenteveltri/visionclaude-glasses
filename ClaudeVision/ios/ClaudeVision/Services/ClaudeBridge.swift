@@ -327,7 +327,7 @@ class ClaudeBridge: NSObject, ObservableObject, URLSessionWebSocketDelegate {
 
         let (_, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse, http.statusCode == 204 else {
-            throw ClaudeBridgeError.serverError(statusCode: (response as? HTTPURLResponse)?.statusCode ?? 0, message: "Upload failed")
+            throw ClaudeBridgeError.serverError(statusCode: (response as? HTTPURLResponse)?.statusCode ?? 0, message: "Falló el envío")
         }
         print("[Bridge] Uploaded \(source) image (\(image.count / 1024)KB)")
     }
@@ -346,7 +346,7 @@ class ClaudeBridge: NSObject, ObservableObject, URLSessionWebSocketDelegate {
 
         let (data, response) = try await URLSession.shared.data(for: urlRequest)
         guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
-            let body = String(data: data, encoding: .utf8) ?? "Unknown error"
+            let body = String(data: data, encoding: .utf8) ?? "Error desconocido"
             throw ClaudeBridgeError.serverError(statusCode: (response as? HTTPURLResponse)?.statusCode ?? 0, message: body)
         }
 
@@ -424,9 +424,9 @@ enum ClaudeBridgeError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidResponse:
-            return "Invalid response from server"
+            return "Respuesta inválida del servidor"
         case .serverError(let code, let message):
-            return "Server error (\(code)): \(message)"
+            return "Error del servidor (\(code)): \(message)"
         }
     }
 }

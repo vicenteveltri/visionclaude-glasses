@@ -39,7 +39,7 @@ struct SettingsView: View {
                 rayBanSection
             }
             .listStyle(.insetGrouped)
-            .navigationTitle("Settings")
+            .navigationTitle("Ajustes")
             .navigationBarTitleDisplayMode(.large)
             .tint(accentColor)
             .sheet(isPresented: $showRayBanInstructions) {
@@ -50,7 +50,7 @@ struct SettingsView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Done") {
+                    Button("Listo") {
                         dismiss()
                     }
                     .fontWeight(.semibold)
@@ -61,7 +61,7 @@ struct SettingsView: View {
                         onConnect()
                         dismiss()
                     } label: {
-                        Text("Connect")
+                        Text("Conectar")
                             .fontWeight(.semibold)
                     }
                 }
@@ -84,9 +84,9 @@ struct SettingsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(isConnected ? "Connected" : "Disconnected")
+                    Text(isConnected ? "Conectado" : "Desconectado")
                         .font(.headline)
-                    Text(isConnected ? "Gateway is reachable" : "Tap Connect to establish a session")
+                    Text(isConnected ? "El servidor responde" : "Tocá Conectar para iniciar la sesión")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -108,9 +108,9 @@ struct SettingsView: View {
         Section {
             HStack(spacing: 14) {
                 settingIcon("server.rack", color: .blue)
-                Text("Host")
+                Text("Servidor")
                 Spacer()
-                TextField("Mac IP, e.g. 192.168.1.20", text: $config.gatewayHost)
+                TextField("IP de la Mac, ej. 192.168.1.20", text: $config.gatewayHost)
                     .multilineTextAlignment(.trailing)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -119,9 +119,9 @@ struct SettingsView: View {
 
             HStack(spacing: 14) {
                 settingIcon("globe", color: .blue)
-                Text("Away Host")
+                Text("Servidor afuera")
                 Spacer()
-                TextField("Optional: your-mac.tailnet.ts.net", text: $config.awayHost)
+                TextField("Opcional: tu-mac.tailnet.ts.net", text: $config.awayHost)
                     .multilineTextAlignment(.trailing)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -130,7 +130,7 @@ struct SettingsView: View {
 
             HStack(spacing: 14) {
                 settingIcon("number", color: .blue)
-                Text("Port")
+                Text("Puerto")
                 Spacer()
                 TextField("18790", text: Binding(
                     get: { String(config.gatewayPort) },
@@ -143,9 +143,9 @@ struct SettingsView: View {
 
             HStack(spacing: 14) {
                 settingIcon("key.fill", color: .blue)
-                Text("Channel Token")
+                Text("Token del canal")
                 Spacer()
-                SecureField("paste token", text: $config.channelToken)
+                SecureField("pegá el token", text: $config.channelToken)
                     .multilineTextAlignment(.trailing)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -159,7 +159,7 @@ struct SettingsView: View {
                 HStack(spacing: 14) {
                     settingIcon("bolt.horizontal.circle.fill", color: accentColor)
 
-                    Text("Test Connection")
+                    Text("Probar conexión")
                         .foregroundStyle(.primary)
 
                     Spacer()
@@ -183,7 +183,7 @@ struct SettingsView: View {
                 }
             }
         } header: {
-            Label("Gateway Connection", systemImage: "network")
+            Label("Conexión con la Mac", systemImage: "network")
                 .textCase(nil)
                 .font(.subheadline.weight(.semibold))
         }
@@ -195,7 +195,7 @@ struct SettingsView: View {
         Section {
             HStack(spacing: 14) {
                 settingIcon("house.fill", color: .orange)
-                Text("Address")
+                Text("Dirección")
                 Spacer()
                 TextField("server.tailnet.ts.net:8123", text: $config.homeAssistantURL)
                     .multilineTextAlignment(.trailing)
@@ -207,9 +207,9 @@ struct SettingsView: View {
 
             HStack(spacing: 14) {
                 settingIcon("key.fill", color: .orange)
-                Text("Access Token")
+                Text("Token de acceso")
                 Spacer()
-                SecureField("long-lived token", text: $haToken)
+                SecureField("token de larga duración", text: $haToken)
                     .multilineTextAlignment(.trailing)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -218,7 +218,7 @@ struct SettingsView: View {
 
             HStack(spacing: 14) {
                 settingIcon("waveform", color: .orange)
-                Picker("Voice", selection: $config.homeAssistantVoice) {
+                Picker("Voz", selection: $config.homeAssistantVoice) {
                     Text("iPhone / ElevenLabs").tag("")
                     ForEach(haVoices, id: \.id) { v in Text(v.name).tag(v.id) }
                     if !config.homeAssistantVoice.isEmpty && !haVoices.contains(where: { $0.id == config.homeAssistantVoice }) {
@@ -231,7 +231,7 @@ struct SettingsView: View {
             Toggle(isOn: $config.homeAssistantFirst) {
                 HStack(spacing: 14) {
                     settingIcon("bolt.fill", color: .orange)
-                    Text("Try Home Assistant first")
+                    Text("Probar Home Assistant primero")
                 }
             }
 
@@ -240,7 +240,7 @@ struct SettingsView: View {
             } label: {
                 HStack(spacing: 14) {
                     settingIcon("checkmark.seal.fill", color: .orange)
-                    Text("Test Home Assistant").foregroundStyle(.primary)
+                    Text("Probar Home Assistant").foregroundStyle(.primary)
                     Spacer()
                     if let r = haTestResult {
                         Text(r).font(.caption).foregroundStyle(r.hasPrefix("OK") ? .green : .red)
@@ -274,7 +274,7 @@ struct SettingsView: View {
         haTestResult = "…"
         Task {
             guard let base = config.homeAssistantBaseURL, !haToken.isEmpty else {
-                haTestResult = "Add address and token"
+                haTestResult = "Falta la dirección o el token"
                 return
             }
             var req = URLRequest(url: base.appendingPathComponent("api/"))
@@ -283,9 +283,9 @@ struct SettingsView: View {
             do {
                 let (_, resp) = try await URLSession.shared.data(for: req)
                 let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-                haTestResult = code == 200 ? "OK" : (code == 401 ? "Token rejected" : "HTTP \(code)")
+                haTestResult = code == 200 ? "OK" : (code == 401 ? "Token rechazado" : "HTTP \(code)")
             } catch {
-                haTestResult = "Can't reach it"
+                haTestResult = "No responde"
             }
         }
     }
@@ -305,7 +305,7 @@ struct SettingsView: View {
                         .foregroundStyle(modeManager.activeMode.swiftColor)
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Active: \(modeManager.activeMode.name)")
+                    Text("Activo: \(modeManager.activeMode.name)")
                         .font(.headline)
                     Text(modeManager.activeMode.systemPrompt.prefix(60) + "...")
                         .font(.caption)
@@ -353,7 +353,7 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(mode.name)
                                 .font(.body)
-                            Text("Custom")
+                            Text("Personalizado")
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
                         }
@@ -378,7 +378,7 @@ struct SettingsView: View {
             } label: {
                 HStack(spacing: 14) {
                     settingIcon("plus.circle.fill", color: accentColor)
-                    Text("Add Custom Mode")
+                    Text("Agregar modo personalizado")
                         .foregroundStyle(.primary)
                     Spacer()
                     Image(systemName: "chevron.right")
@@ -387,7 +387,7 @@ struct SettingsView: View {
                 }
             }
         } header: {
-            Label("Vision Modes", systemImage: "eye.circle")
+            Label("Modos de visión", systemImage: "eye.circle")
                 .textCase(nil)
                 .font(.subheadline.weight(.semibold))
         }
@@ -397,9 +397,9 @@ struct SettingsView: View {
 
     private var cameraSection: some View {
         Section {
-            Picker("Source", selection: $activeFrameSource) {
+            Picker("Fuente", selection: $activeFrameSource) {
                 ForEach(FrameSourceType.allCases) { source in
-                    Label(source.rawValue, systemImage: source.icon)
+                    Label(source.label, systemImage: source.icon)
                         .tag(source)
                 }
             }
@@ -409,7 +409,7 @@ struct SettingsView: View {
 
             HStack(spacing: 14) {
                 settingIcon("camera.badge.ellipsis", color: .purple)
-                Text("Status")
+                Text("Estado")
                 Spacer()
                 HStack(spacing: 6) {
                     Circle()
@@ -424,7 +424,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 14) {
                     settingIcon("timer", color: .purple)
-                    Text("Frame Interval")
+                    Text("Intervalo entre fotos")
                     Spacer()
                     Text("\(config.videoFrameInterval, specifier: "%.1f")s")
                         .font(.subheadline.monospacedDigit())
@@ -437,7 +437,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 14) {
                     settingIcon("photo.badge.checkmark", color: .purple)
-                    Text("JPEG Quality")
+                    Text("Calidad JPEG")
                     Spacer()
                     Text("\(Int(config.videoJPEGQuality * 100))%")
                         .font(.subheadline.monospacedDigit())
@@ -447,7 +447,7 @@ struct SettingsView: View {
                     .tint(accentColor)
             }
         } header: {
-            Label("Camera Source", systemImage: "camera")
+            Label("Cámara", systemImage: "camera")
                 .textCase(nil)
                 .font(.subheadline.weight(.semibold))
         }
@@ -460,7 +460,7 @@ struct SettingsView: View {
             Toggle(isOn: $config.filmingMode) {
                 HStack(spacing: 14) {
                     settingIcon("video.fill", color: .red)
-                    Text("Filming mode")
+                    Text("Modo filmación")
                 }
             }
 
@@ -479,7 +479,7 @@ struct SettingsView: View {
                     Text(rayBanManager.glassesName)
                         .font(.body)
                     if activeFrameSource == .rayBan {
-                        Text("Stream: \(frameSourceStatus.label)")
+                        Text("Transmisión: \(frameSourceStatus.label)")
                             .font(.caption)
                             .foregroundStyle(frameSourceStatus.isConnected ? .green : accentColor)
                     }
@@ -491,7 +491,7 @@ struct SettingsView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundStyle(.green)
-                        Text("Paired")
+                        Text("Vinculados")
                             .font(.caption)
                             .foregroundStyle(.green)
                     }
@@ -502,9 +502,9 @@ struct SettingsView: View {
             // Registration status
             HStack(spacing: 14) {
                 settingIcon("person.badge.key", color: .mint)
-                Text("Registration")
+                Text("Registro")
                 Spacer()
-                Text(rayBanManager.isRegistered ? "Registered" : "Not Registered")
+                Text(rayBanManager.isRegistered ? "Registrada" : "Sin registrar")
                     .font(.subheadline)
                     .foregroundStyle(rayBanManager.isRegistered ? .green : accentColor)
             }
@@ -517,7 +517,7 @@ struct SettingsView: View {
                 } label: {
                     HStack(spacing: 14) {
                         settingIcon("link.circle.fill", color: accentColor)
-                        Text("Connect Glasses via Meta AI")
+                        Text("Conectar anteojos con Meta AI")
                             .foregroundStyle(.primary)
                         Spacer()
                         Image(systemName: "arrow.up.right.square")
@@ -533,7 +533,7 @@ struct SettingsView: View {
             } label: {
                 HStack(spacing: 14) {
                     settingIcon("book.closed.fill", color: .indigo)
-                    Text("Setup Instructions")
+                    Text("Instrucciones de configuración")
                         .foregroundStyle(.primary)
                     Spacer()
                     Image(systemName: "chevron.right")
@@ -542,7 +542,7 @@ struct SettingsView: View {
                 }
             }
         } header: {
-            Label("Meta Ray-Ban Glasses", systemImage: "eyeglasses")
+            Label("Anteojos Meta Ray-Ban", systemImage: "eyeglasses")
                 .textCase(nil)
                 .font(.subheadline.weight(.semibold))
         }
@@ -554,16 +554,16 @@ struct SettingsView: View {
         Section {
             HStack(spacing: 14) {
                 settingIcon("ear", color: .green)
-                Picker("Listen", selection: $config.listenMode) {
-                    Text("Always").tag("always")
-                    Text("Wake word or button").tag("wake")
+                Picker("Escuchar", selection: $config.listenMode) {
+                    Text("Siempre").tag("always")
+                    Text("Palabra clave o botón").tag("wake")
                 }
             }
 
             if config.listenMode == "wake" {
                 HStack(spacing: 14) {
                     settingIcon("text.bubble", color: .green)
-                    Text("Wake Word")
+                    Text("Palabra clave")
                     Spacer()
                     TextField("Claude", text: $config.wakeWord)
                         .multilineTextAlignment(.trailing)
@@ -575,7 +575,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 14) {
                     settingIcon("waveform", color: .green)
-                    Text("Pause Threshold")
+                    Text("Pausa para enviar")
                     Spacer()
                     Text("\(config.speechPauseThreshold, specifier: "%.1f")s")
                         .font(.subheadline.monospacedDigit())
@@ -587,7 +587,7 @@ struct SettingsView: View {
 
             HStack(spacing: 14) {
                 settingIcon("speaker.wave.3.fill", color: .green)
-                Text("TTS Provider")
+                Text("Voz que habla")
                 Spacer()
                 Text(config.homeAssistantVoice.isEmpty ? "iPhone" : "Home Assistant")
                     .font(.subheadline)
@@ -597,7 +597,7 @@ struct SettingsView: View {
                     .background(.fill.tertiary, in: Capsule())
             }
         } header: {
-            Label("Voice & Speech", systemImage: "mic.circle")
+            Label("Voz y habla", systemImage: "mic.circle")
                 .textCase(nil)
                 .font(.subheadline.weight(.semibold))
         }
@@ -609,9 +609,9 @@ struct SettingsView: View {
         Section {
             HStack(spacing: 14) {
                 settingIcon("key.fill", color: .cyan)
-                Text("API Key")
+                Text("API key")
                 Spacer()
-                SecureField("ElevenLabs API key", text: $config.elevenLabsAPIKey)
+                SecureField("API key de ElevenLabs", text: $config.elevenLabsAPIKey)
                     .multilineTextAlignment(.trailing)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -636,14 +636,14 @@ struct SettingsView: View {
                         .tag(voice.id)
                     }
                     if isCustom {
-                        Text("Custom").tag(config.elevenLabsVoiceId)
+                        Text("Personalizado").tag(config.elevenLabsVoiceId)
                     }
                 } label: {
                     HStack(spacing: 14) {
                         settingIcon("person.wave.2.fill", color: .cyan)
-                        Text("Voice")
+                        Text("Voz")
                         Spacer()
-                        Text(isCustom ? "Custom" : selectedVoice.name)
+                        Text(isCustom ? "Personalizada" : selectedVoice.name)
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -651,9 +651,9 @@ struct SettingsView: View {
                 // Any voice from the ElevenLabs library, e.g. one with an Argentine accent
                 HStack(spacing: 14) {
                     settingIcon("number", color: .cyan)
-                    Text("Voice ID")
+                    Text("ID de voz")
                     Spacer()
-                    TextField("paste a voice ID", text: $config.elevenLabsVoiceId)
+                    TextField("pegá un ID de voz", text: $config.elevenLabsVoiceId)
                         .multilineTextAlignment(.trailing)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -666,7 +666,7 @@ struct SettingsView: View {
                 }
             }
         } header: {
-            Label("ElevenLabs TTS", systemImage: "waveform.circle")
+            Label("Voz de ElevenLabs", systemImage: "waveform.circle")
                 .textCase(nil)
                 .font(.subheadline.weight(.semibold))
         }
@@ -705,7 +705,7 @@ struct SettingsView: View {
                 testResult = "OK (\(health.status), \(bridge.activeRoute))"
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             } catch {
-                testResult = "Failed"
+                testResult = "Falló"
                 UINotificationFeedbackGenerator().notificationOccurred(.error)
             }
             isTesting = false
@@ -755,12 +755,12 @@ struct AddCustomModeView: View {
         NavigationStack {
             Form {
                 // Name
-                Section("Mode Name") {
-                    TextField("e.g. Chef, Gardener, Tutor", text: $name)
+                Section("Nombre del modo") {
+                    TextField("ej. Cocinero, Jardinero, Profe", text: $name)
                 }
 
                 // Icon
-                Section("Icon") {
+                Section("Ícono") {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 8), spacing: 8) {
                         ForEach(iconOptions, id: \.self) { icon in
                             Button {
@@ -815,18 +815,18 @@ struct AddCustomModeView: View {
                         .frame(minHeight: 100)
                         .font(.body)
                 } header: {
-                    Text("System Prompt")
+                    Text("Instrucciones para Claude")
                 }
 
                 // Quick Actions
                 Section {
-                    TextField("What is this?, Check condition, Read label", text: $quickActionsText)
+                    TextField("¿Qué es esto?, Revisá el estado, Leé la etiqueta", text: $quickActionsText)
                 } header: {
-                    Text("Quick Actions (comma-separated)")
+                    Text("Acciones rápidas (separadas por comas)")
                 }
 
                 // Preview
-                Section("Preview") {
+                Section("Vista previa") {
                     HStack(spacing: 12) {
                         ZStack {
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -837,9 +837,9 @@ struct AddCustomModeView: View {
                                 .foregroundStyle(previewColor)
                         }
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(name.isEmpty ? "Untitled Mode" : name)
+                            Text(name.isEmpty ? "Modo sin nombre" : name)
                                 .font(.headline)
-                            Text(systemPrompt.isEmpty ? "No system prompt" : String(systemPrompt.prefix(50)) + "...")
+                            Text(systemPrompt.isEmpty ? "Sin instrucciones" : String(systemPrompt.prefix(50)) + "...")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                                 .lineLimit(1)
@@ -847,14 +847,14 @@ struct AddCustomModeView: View {
                     }
                 }
             }
-            .navigationTitle("New Custom Mode")
+            .navigationTitle("Nuevo modo personalizado")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
+                    Button("Cancelar") { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Save") {
+                    Button("Guardar") {
                         saveMode()
                     }
                     .fontWeight(.semibold)
@@ -917,9 +917,9 @@ struct RayBanInstructionsView: View {
                                 .foregroundStyle(accentColor)
                         }
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Meta Ray-Ban Setup")
+                            Text("Configurar Meta Ray-Ban")
                                 .font(.title2.bold())
-                            Text("Developer Mode Configuration")
+                            Text("Configuración del modo desarrollador")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -929,57 +929,57 @@ struct RayBanInstructionsView: View {
                     Divider()
 
                     // Prerequisites
-                    sectionHeader("Prerequisites", icon: "checkmark.circle")
-                    bulletPoint("Meta Ray-Ban Smart Glasses or Ray-Ban Display glasses")
-                    bulletPoint("Meta AI app installed on this iPhone")
-                    bulletPoint("Glasses paired and connected via Meta AI app")
-                    linkButton("Download Meta AI App", url: "https://apps.apple.com/app/meta-ai/id1662457680")
+                    sectionHeader("Requisitos", icon: "checkmark.circle")
+                    bulletPoint("Anteojos Meta Ray-Ban o Ray-Ban Display")
+                    bulletPoint("La app Meta AI instalada en este iPhone")
+                    bulletPoint("Los anteojos vinculados y conectados con la app Meta AI")
+                    linkButton("Bajar la app Meta AI", url: "https://apps.apple.com/app/meta-ai/id1662457680")
 
                     Divider()
 
                     // Step-by-step
-                    sectionHeader("Step 1: Pair Your Glasses", icon: "wave.3.right")
-                    stepView(1, "Open the Meta AI app on your iPhone")
-                    stepView(2, "Sign in with your Meta account")
-                    stepView(3, "Follow the in-app pairing flow to connect your glasses via Bluetooth")
-                    stepView(4, "Make sure glasses are fully updated (Meta AI app will prompt if needed)")
+                    sectionHeader("Paso 1: vinculá los anteojos", icon: "wave.3.right")
+                    stepView(1, "Abrí la app Meta AI en el iPhone")
+                    stepView(2, "Entrá con tu cuenta de Meta")
+                    stepView(3, "Seguí los pasos de la app para conectar los anteojos por Bluetooth")
+                    stepView(4, "Fijate que los anteojos estén actualizados (la app Meta AI te avisa si hace falta)")
 
                     Divider()
 
-                    sectionHeader("Step 2: Enable Developer Mode", icon: "wrench.and.screwdriver")
-                    stepView(5, "In the Meta AI app, go to:\nSettings → App Info, then tap the app version number 5 times")
-                    stepView(6, "Turn Developer Mode ON for your glasses (it can switch off after Meta AI or firmware updates)")
-                    stepView(7, "Restart your glasses with the power switch: off, wait 5 seconds, on")
+                    sectionHeader("Paso 2: activá el modo desarrollador", icon: "wrench.and.screwdriver")
+                    stepView(5, "En la app Meta AI, andá a:\nAjustes → Información de la app, y tocá 5 veces el número de versión")
+                    stepView(6, "Activá el modo desarrollador para tus anteojos (se puede desactivar solo después de actualizar Meta AI o el firmware)")
+                    stepView(7, "Reiniciá los anteojos con el interruptor: apagalos, esperá 5 segundos y prendelos")
 
                     Divider()
 
-                    sectionHeader("Step 3: Connect in VisionClaude", icon: "eyeglasses")
-                    stepView(8, "Return to VisionClaude")
-                    stepView(9, "Tap \"Connect Glasses via Meta AI\" and approve VisionClaude in the Meta AI app")
-                    stepView(10, "Back in VisionClaude, set Camera Source to Meta Ray-Ban")
-                    stepView(11, "The first time, Meta AI asks for camera permission — tap Allow. Wear the glasses with the arms unfolded")
-                    stepView(12, "Once connected, the camera feed from your glasses will appear in VisionClaude")
+                    sectionHeader("Paso 3: conectalos en VisionClaude", icon: "eyeglasses")
+                    stepView(8, "Volvé a VisionClaude")
+                    stepView(9, "Tocá \"Conectar anteojos con Meta AI\" y aprobá VisionClaude en la app Meta AI")
+                    stepView(10, "De vuelta en VisionClaude, elegí Meta Ray-Ban como cámara")
+                    stepView(11, "La primera vez, Meta AI pide permiso para la cámara: tocá Permitir. Tené puestos los anteojos con las patillas abiertas")
+                    stepView(12, "Una vez conectados, vas a ver la cámara de los anteojos en VisionClaude")
 
                     Divider()
 
-                    sectionHeader("Troubleshooting", icon: "questionmark.circle")
-                    bulletPoint("\"Device unavailable\" or \"session keeps stopping\": turn the glasses off and on with the power switch, then reselect Meta Ray-Ban")
-                    bulletPoint("Registration fails: check Developer Mode is still ON in Meta AI (updates can turn it off). Meta AI keeps one Developer Mode app at a time")
-                    bulletPoint("No device found: glasses powered on, arms unfolded, connected to this iPhone in Meta AI")
-                    bulletPoint("Glasses need update: open Meta AI and install the firmware update (Meta's SDK needs glasses firmware V130+)")
-                    bulletPoint("App won't open after a week: free Apple IDs re-sign every 7 days — re-run ./setup.sh with the iPhone plugged in")
-                    linkButton("DAT Developer Docs", url: "https://wearables.developer.meta.com/docs/develop/")
-                    linkButton("Meta SDK on GitHub", url: "https://github.com/meta/meta-wearables-dat-ios")
+                    sectionHeader("Si algo falla", icon: "questionmark.circle")
+                    bulletPoint("\"Dispositivo no disponible\" o \"la sesión se corta\": apagá y prendé los anteojos con el interruptor y volvé a elegir Meta Ray-Ban")
+                    bulletPoint("Falla el registro: fijate que el modo desarrollador siga activado en Meta AI (las actualizaciones lo pueden apagar). Meta AI admite una sola app en modo desarrollador a la vez")
+                    bulletPoint("No encuentra los anteojos: tienen que estar prendidos, con las patillas abiertas y conectados a este iPhone en Meta AI")
+                    bulletPoint("Los anteojos piden actualización: abrí Meta AI e instalá el firmware nuevo (el SDK de Meta necesita la versión V130 o posterior)")
+                    bulletPoint("La app no abre después de una semana: con un Apple ID gratis hay que volver a firmarla cada 7 días; corré ./setup.sh de nuevo con el iPhone conectado")
+                    linkButton("Documentación de DAT para desarrolladores", url: "https://wearables.developer.meta.com/docs/develop/")
+                    linkButton("SDK de Meta en GitHub", url: "https://github.com/meta/meta-wearables-dat-ios")
 
                     Spacer(minLength: 40)
                 }
                 .padding(20)
             }
-            .navigationTitle("Ray-Ban Setup")
+            .navigationTitle("Configurar Ray-Ban")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
+                    Button("Listo") { dismiss() }
                         .fontWeight(.semibold)
                 }
             }

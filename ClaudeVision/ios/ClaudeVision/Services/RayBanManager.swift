@@ -20,7 +20,7 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
 
     // MARK: - State
 
-    @Published var glassesName: String = "Not Connected"
+    @Published var glassesName: String = "Sin conectar"
     @Published var hasActiveDevice: Bool = false
     @Published var registrationState: String = "unregistered"
     @Published var isRegistered: Bool = false
@@ -122,7 +122,7 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
             try await Wearables.shared.startRegistration()
         } catch {
             print("[RayBan] Registration error: \(error)")
-            connectionStatus = .error("Registration failed: \(error.localizedDescription)")
+            connectionStatus = .error("Falló el registro: \(error.localizedDescription)")
         }
     }
 
@@ -138,7 +138,7 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
         }
         guard isRegistered else {
             print("[RayBan] Not registered (state: \(wearables.registrationState)) — starting registration first")
-            connectionStatus = .error("Approve VisionClaude in the Meta AI app (Settings → Connect Glasses via Meta AI).")
+            connectionStatus = .error("Aprobá VisionClaude en la app Meta AI (Ajustes → Conectar anteojos con Meta AI).")
             startAfterRegistration = true
             Task { await register() }
             return
@@ -153,7 +153,7 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
         deviceMonitorTask = Task { @MainActor in
             for await device in selector.activeDeviceStream() {
                 self.hasActiveDevice = device != nil
-                self.glassesName = device != nil ? "Ray-Ban Meta" : "No Device"
+                self.glassesName = device != nil ? "Ray-Ban Meta" : "Sin anteojos"
                 print("[RayBan] Active device: \(device != nil)")
                 if let id = device { self.logDevice(id); self.watchBattery(id) }
                 if device != nil && self.deviceSession == nil {
@@ -205,9 +205,9 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
         print("[RayBan] Device '\(d.nameOrId())' type=\(d.deviceType()) link=\(d.linkState) compatibility=\(compat)")
         switch compat {
         case .deviceUpdateRequired:
-            connectionStatus = .error("Glasses firmware update required — update them in the Meta AI app.")
+            connectionStatus = .error("Los anteojos necesitan una actualización de firmware: actualizalos en la app Meta AI.")
         case .sdkUpdateRequired:
-            connectionStatus = .error("Meta SDK update required for these glasses.")
+            connectionStatus = .error("Estos anteojos necesitan una versión más nueva del SDK de Meta.")
         default: break
         }
     }
@@ -225,7 +225,7 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
                 Task { @MainActor [weak self] in
                     print("[RayBan] Session error: \(error)")
                     if error == .datAppOnTheGlassesUpdateRequired {
-                        self?.connectionStatus = .error("Your glasses need a Meta software update. Opening Meta AI…")
+                        self?.connectionStatus = .error("Tus anteojos necesitan una actualización de Meta. Abriendo Meta AI…")
                         try? await Wearables.shared.openDATGlassesAppUpdate()
                     } else {
                         self?.connectionStatus = .error(error.localizedDescription)
@@ -274,7 +274,7 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
                     if self.deviceSession == nil, self.deviceSelector === sel { self.startSession(with: sel) }
                 }
             } else {
-                connectionStatus = .error("Glasses session keeps stopping. Turn the glasses off and on with the power switch, check Developer Mode in Meta AI, then reselect Meta Ray-Ban.")
+                connectionStatus = .error("La sesión de los anteojos se sigue cortando. Apagalos y prendelos con el interruptor, revisá el modo desarrollador en Meta AI y volvé a elegir Meta Ray-Ban.")
             }
         default:
             break
@@ -353,7 +353,7 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
             if status != .granted {
                 print("[RayBan] Requesting camera permission (opens Meta AI)...")
                 guard try await wearables.requestPermission(.camera) == .granted else {
-                    connectionStatus = .error("Camera permission denied. Grant it in the Meta AI app.")
+                    connectionStatus = .error("No hay permiso para la cámara. Dalo en la app Meta AI.")
                     return
                 }
             }
@@ -372,7 +372,7 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
         print("[RayBan] Requesting \(Self.usesWiFiStreaming ? "720x1280 @ 30fps (Wi-Fi build)" : "504x896 @ 15fps (Bluetooth build)")")
         do {
             guard let newCamera = try session.addCamera(config: config) else {
-                connectionStatus = .error("Couldn't create the glasses camera. Try again.")
+                connectionStatus = .error("No se pudo iniciar la cámara de los anteojos. Probá de nuevo.")
                 return
             }
             camera = newCamera
@@ -505,7 +505,7 @@ class RayBanManager: NSObject, ObservableObject, FrameSource {
         connectionStatus = .disconnected
         latestFrame = nil
         latestImage = nil
-        glassesName = "Not Connected"
+        glassesName = "Sin conectar"
         hasActiveDevice = false
     }
 

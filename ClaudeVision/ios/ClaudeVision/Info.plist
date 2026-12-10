@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<string>es</string>
 	<key>CFBundleDisplayName</key>
 	<string>VisionClaude</string>
 	<key>CFBundleExecutable</key>
@@ -71,22 +71,22 @@
 		</dict>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>VisionClaude uses Bluetooth to connect to Meta Ray-Ban Smart Glasses.</string>
+	<string>VisionClaude usa Bluetooth para conectarse a los anteojos Meta Ray-Ban.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>VisionClaude uses Bluetooth to receive audio from Meta Ray-Ban Smart Glasses.</string>
+	<string>VisionClaude usa Bluetooth para recibir el audio de los anteojos Meta Ray-Ban.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_http._tcp</string>
 		<string>$(VC_WIFI_BONJOUR_SERVICE)</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>VisionClaude needs camera access to capture frames for Claude's visual analysis.</string>
+	<string>VisionClaude necesita la cámara para sacar fotos que Claude pueda analizar.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>VisionClaude connects to the Claude Gateway server on your local network.</string>
+	<string>VisionClaude se conecta al servidor de Claude en tu red local.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>VisionClaude needs microphone access for voice conversations with Claude.</string>
+	<string>VisionClaude necesita el micrófono para que puedas hablar con Claude.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>VisionClaude uses speech recognition to transcribe your voice for Claude.</string>
+	<string>VisionClaude usa el reconocimiento de voz para pasar a texto lo que le decís a Claude.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

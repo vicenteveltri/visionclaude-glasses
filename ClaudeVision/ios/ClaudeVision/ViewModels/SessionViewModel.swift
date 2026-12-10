@@ -4,12 +4,12 @@ import AVFoundation
 import UIKit
 
 enum SessionState: String {
-    case disconnected = "Disconnected"
-    case idle = "Ready"
-    case standby = "Waiting for wake word"
-    case listening = "Listening"
-    case thinking = "Thinking"
-    case speaking = "Speaking"
+    case disconnected = "Desconectado"
+    case idle = "Listo"
+    case standby = "Esperando la palabra clave"
+    case listening = "Escuchando"
+    case thinking = "Pensando"
+    case speaking = "Hablando"
 }
 
 @MainActor
@@ -174,7 +174,7 @@ class SessionViewModel: ObservableObject {
     private func handleDetectedCode(_ code: DetectedCode) {
         if modeManager.activeMode.id == "qr_scanner" {
             // In QR Scanner mode: automatically send to Claude
-            let message = "I scanned a \(code.type) code: \(code.value). What is this?"
+            let message = "Escaneé un código \(code.type): \(code.value). ¿Qué es esto?"
             Task { await self.sendText(message) }
         } else {
             // In other modes: show a toast notification
@@ -193,7 +193,7 @@ class SessionViewModel: ObservableObject {
     func sendCodeToChat(_ code: DetectedCode) {
         codeToastMessage = nil
         codeToastDetectedCode = nil
-        let message = "I scanned a \(code.type) code: \(code.value). What is this?"
+        let message = "Escaneé un código \(code.type): \(code.value). ¿Qué es esto?"
         Task { await self.sendText(message) }
     }
 
@@ -447,7 +447,7 @@ class SessionViewModel: ObservableObject {
             errorMessage = nil
         } catch {
             micFailures += 1
-            errorMessage = "Mic: \(error.localizedDescription)"
+            errorMessage = "Micrófono: \(error.localizedDescription)"
             if micFailures == 1 || micFailures % 10 == 0 {
                 print("[Session] Mic start failed (\(micFailures)x): \(error.localizedDescription); retrying")
             }
